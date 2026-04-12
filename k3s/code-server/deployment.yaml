@@ -30,7 +30,7 @@ spec:
         - name: TZ
           value: Asia/Ho_Chi_Minh
         - name: PASSWORD
-          value: CHANGE_ME
+          value: sinhvien2012
         image: lscr.io/linuxserver/code-server:latest
         imagePullPolicy: Always
         name: code-server
@@ -50,9 +50,17 @@ spec:
         - mountPath: /config
           name: codeserver-storage
           subPath: code-server-config
+      affinity:
+        nodeAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 100
+            preference:
+              matchExpressions:
+              - key: kubernetes.io/hostname
+                operator: In
+                values:
+                - lenovoserver
       dnsPolicy: ClusterFirst
-      nodeSelector:
-        kubernetes.io/hostname: lenovoserver
       restartPolicy: Always
       schedulerName: default-scheduler
       securityContext: {}

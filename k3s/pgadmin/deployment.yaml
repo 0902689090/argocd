@@ -51,8 +51,17 @@ spec:
         volumeMounts:
         - mountPath: /var/lib/pgadmin
           name: pgadmin-storage
+      affinity:
+        nodeAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 100
+            preference:
+              matchExpressions:
+              - key: kubernetes.io/hostname
+                operator: In
+                values:
+                - lenovoserver
       dnsPolicy: ClusterFirst
-      nodeName: lenovoserver
       restartPolicy: Always
       schedulerName: default-scheduler
       securityContext:
