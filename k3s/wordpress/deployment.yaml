@@ -32,7 +32,7 @@ spec:
         - name: WORDPRESS_DB_USER
           value: python
         - name: WORDPRESS_DB_PASSWORD
-          value: CHANGE_ME
+          value: '123654789'
         - name: WORDPRESS_DB_NAME
           value: wordpress
         image: wordpress
@@ -48,6 +48,16 @@ spec:
         - mountPath: /var/www/html
           name: wordpress-storage
           subPath: wordpress-html
+      affinity:
+        nodeAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 100
+            preference:
+              matchExpressions:
+              - key: kubernetes.io/hostname
+                operator: In
+                values:
+                - asusserver
       dnsPolicy: ClusterFirst
       restartPolicy: Always
       schedulerName: default-scheduler

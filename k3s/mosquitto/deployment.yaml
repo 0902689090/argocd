@@ -45,6 +45,16 @@ spec:
         - mountPath: /mosquitto/config/pwfile
           name: auth-vol
           subPath: pwfile
+      affinity:
+        nodeAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 100
+            preference:
+              matchExpressions:
+              - key: kubernetes.io/hostname
+                operator: In
+                values:
+                - lenovoserver
       dnsPolicy: ClusterFirst
       restartPolicy: Always
       schedulerName: default-scheduler

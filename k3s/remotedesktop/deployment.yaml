@@ -38,7 +38,7 @@ spec:
         - name: POSTGRESQL_HOSTNAME
           value: postgres
         - name: POSTGRESQL_PASSWORD
-          value: CHANGE_ME
+          value: mgm36*m2iKLF
         - name: GUACD_HOSTNAME
           value: guacd
         - name: GUACD_PORT
@@ -52,6 +52,16 @@ spec:
         resources: {}
         terminationMessagePath: /dev/termination-log
         terminationMessagePolicy: File
+      affinity:
+        nodeAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 100
+            preference:
+              matchExpressions:
+              - key: kubernetes.io/hostname
+                operator: In
+                values:
+                - asusserver
       dnsPolicy: ClusterFirst
       restartPolicy: Always
       schedulerName: default-scheduler

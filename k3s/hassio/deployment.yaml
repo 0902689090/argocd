@@ -49,6 +49,16 @@ spec:
         - mountPath: /config
           name: hassio-storage
           subPath: hassio-config
+      affinity:
+        nodeAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 100
+            preference:
+              matchExpressions:
+              - key: kubernetes.io/hostname
+                operator: In
+                values:
+                - lenovoserver
       dnsPolicy: ClusterFirst
       restartPolicy: Always
       schedulerName: default-scheduler

@@ -44,7 +44,7 @@ spec:
         - name: GF_SMTP_USER
           value: longtran225
         - name: GF_SMTP_PASSWORD
-          value: CHANGE_ME
+          value: 62u^SLzw^u6^iJ
         - name: GF_SMTP_SKIP_VERIFY
           value: 'true'
         image: grafana/grafana:12.4
@@ -60,6 +60,16 @@ spec:
         - mountPath: /var/lib/grafana
           name: grafana-storage
           subPath: grafana-data
+      affinity:
+        nodeAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 100
+            preference:
+              matchExpressions:
+              - key: kubernetes.io/hostname
+                operator: In
+                values:
+                - asusserver
       dnsPolicy: ClusterFirst
       restartPolicy: Always
       schedulerName: default-scheduler

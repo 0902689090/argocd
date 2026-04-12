@@ -28,7 +28,7 @@ spec:
         - name: TZ
           value: Asia/Ho_Chi_Minh
         - name: POSTGRES_PASSWORD
-          value: CHANGE_ME
+          value: mgm36*m2iKLF
         - name: POSTGRES_USER
           value: root
         image: postgres:17
@@ -44,6 +44,16 @@ spec:
         - mountPath: /var/lib/postgresql/data
           name: postgres-storage
           subPath: postgres-data2
+      affinity:
+        nodeAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 100
+            preference:
+              matchExpressions:
+              - key: kubernetes.io/hostname
+                operator: In
+                values:
+                - lenovoserver
       dnsPolicy: ClusterFirst
       restartPolicy: Always
       schedulerName: default-scheduler

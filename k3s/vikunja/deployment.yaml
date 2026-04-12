@@ -36,13 +36,13 @@ spec:
         - name: VIKUNJA_DATABASE_USER
           value: n8n
         - name: VIKUNJA_DATABASE_PASSWORD
-          value: CHANGE_ME
+          value: F56by9MlnX0G6M
         - name: VIKUNJA_DATABASE_NAME
           value: vikunja
         - name: VIKUNJA_SERVICE_PUBLICURL
           value: https://todo.xine.io.vn
         - name: JWT_SECRET
-          value: CHANGE_ME
+          value: c2a4de42cd3a271ab7e92f05f5759c8f
         image: vikunja/vikunja:2.2
         imagePullPolicy: Always
         name: vikunja
@@ -59,6 +59,16 @@ spec:
         - mountPath: /etc/vikunja/config.yml
           name: config-volume
           subPath: config.yml
+      affinity:
+        nodeAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 100
+            preference:
+              matchExpressions:
+              - key: kubernetes.io/hostname
+                operator: In
+                values:
+                - lenovoserver
       dnsPolicy: ClusterFirst
       restartPolicy: Always
       schedulerName: default-scheduler

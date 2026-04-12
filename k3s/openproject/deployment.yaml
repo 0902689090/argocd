@@ -30,7 +30,7 @@ spec:
         - name: TZ
           value: Asia/Ho_Chi_Minh
         - name: OPENPROJECT_SECRET_KEY_BASE
-          value: CHANGE_ME
+          value: sV3t@eV7UK$M
         - name: OPENPROJECT_HOST__NAME
           value: project.xine.io.vn
         - name: OPENPROJECT_HTTPS
@@ -53,6 +53,16 @@ spec:
         - mountPath: /var/openproject/assets
           name: openproject-storage
           subPath: openproject-assets
+      affinity:
+        nodeAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 100
+            preference:
+              matchExpressions:
+              - key: kubernetes.io/hostname
+                operator: In
+                values:
+                - lenovoserver
       dnsPolicy: ClusterFirst
       restartPolicy: Always
       schedulerName: default-scheduler

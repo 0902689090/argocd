@@ -27,7 +27,7 @@ spec:
       containers:
       - env:
         - name: MARIADB_ROOT_PASSWORD
-          value: CHANGE_ME
+          value: colongduonghoa
         image: mariadb:12.2.2
         imagePullPolicy: IfNotPresent
         name: mariadb
@@ -44,6 +44,16 @@ spec:
         - mountPath: /etc/mysql/conf.d/mariadb.cnf
           name: mariadb-config-volume
           subPath: mariadb.cnf
+      affinity:
+        nodeAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 100
+            preference:
+              matchExpressions:
+              - key: kubernetes.io/hostname
+                operator: In
+                values:
+                - lenovoserver
       dnsPolicy: ClusterFirst
       restartPolicy: Always
       schedulerName: default-scheduler
