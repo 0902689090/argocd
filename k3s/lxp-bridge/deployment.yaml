@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: lxp-bridge
+  namespace: default
+  labels:
+    app: lxp-bridge
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: lxp-bridge
+  template:
+    metadata:
+      labels:
+        app: lxp-bridge
+    spec:
+      nodeName: lenovoserver
+      containers:
+      - name: lxp-bridge
+        image: celsworth/lxp-bridge:latest
+        imagePullPolicy: Always
+        command: ["/usr/local/bin/lxp-bridge"]
+        args: ["--config", "/config/config.yaml"]
+        volumeMounts:
+        - name: config
+          mountPath: /config
+          readOnly: true
+        resources:
+          requests:
+            memory: "64Mi"
+            cpu: "50m"
+          limits:
+            memory: "128Mi"
+            cpu: "200m"
+      volumes:
+      - name: config
+        configMap:
+          name: lxp-bridge-config
+          items:
+          - key: config.yaml
+            path: config.yaml

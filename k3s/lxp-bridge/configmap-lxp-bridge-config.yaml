@@ -1,0 +1,13 @@
+apiVersion: v1
+data:
+  config.yaml: "# Cấu hình Inverter\ninverters:\n  - host: 192.168.1.219\n    port:\
+    \ 8000\n    serial: 4173800008\n    datalog: BA40103943\n    heartbeats: false\n\
+    \    publish_holdings_on_connect: true\n\n# Cấu hình MQTT\nmqtt:\n  enabled: true\n\
+    \  host: mosquitto\n  port: 1883\n  username: \"admin\"\n  password: \"123654789\"\
+    \n  namespace: lxp\n  #homeassistant:\n   # enabled: true\n    #prefix: homeassistant\n\
+    \ninflux:\n  enabled: false\n  url: http://localhost:8086\n  username:\n  password:\n\
+    \  database: lxp\n\nscheduler:\n  enabled: false\n  timesync_cron: \"0 0 * * *\""
+kind: ConfigMap
+metadata:
+  name: lxp-bridge-config
+  namespace: default
