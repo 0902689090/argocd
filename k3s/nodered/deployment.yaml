@@ -45,6 +45,9 @@ spec:
         volumeMounts:
         - mountPath: /data
           name: nodered-storage
+        - mountPath: /data/settings.js
+          name: nodered-settings
+          subPath: settings.js
       dnsPolicy: ClusterFirst
       initContainers:
       - command:
@@ -69,3 +72,7 @@ spec:
       - name: nodered-storage
         persistentVolumeClaim:
           claimName: pvc-nodered
+      - configMap:
+          defaultMode: 420
+          name: nodered-settings
+        name: nodered-settings

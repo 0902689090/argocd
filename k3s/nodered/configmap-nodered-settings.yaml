@@ -1,0 +1,15 @@
+apiVersion: v1
+data:
+  settings.js: "module.exports = {\n    uiPort: process.env.PORT || 1880,\n    mqttReconnectTime:\
+    \ 15000,\n    serialReconnectTime: 15000,\n    debugMaxLength: 1000,\n    adminAuth:\
+    \ {\n        type: \"credentials\",\n        users: [{\n            username:\
+    \ \"admin\",\n            password: \"$2b$10$4QupnpY5MRcnI4662wdH3ufg482IjswVneeLqGXSA3TNr6eXZmpYi\"\
+    ,\n            permissions: \"*\"\n        }]\n    },\n    functionGlobalContext:\
+    \ {},\n    exportGlobalContextKeys: false,\n    logging: {\n        console: {\n\
+    \            level: \"info\",\n            metrics: false,\n            audit:\
+    \ false\n        }\n    },\n    editorTheme: {\n        projects: { enabled: false\
+    \ }\n    }\n}\n"
+kind: ConfigMap
+metadata:
+  name: nodered-settings
+  namespace: default
