@@ -1,0 +1,19 @@
+apiVersion: v1
+data:
+  mosquitto.conf: 'listener 1883
+
+    allow_anonymous false
+
+    password_file /mosquitto/config/pwfile
+
+    persistence true
+
+    persistence_location /mosquitto/data/
+
+    log_dest stdout
+
+    '
+kind: ConfigMap
+metadata:
+  name: mosquitto-config
+  namespace: default

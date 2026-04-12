@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: openproject
+  namespace: default
+spec:
+  clusterIP: 10.43.125.7
+  clusterIPs:
+  - 10.43.125.7
+  externalTrafficPolicy: Cluster
+  internalTrafficPolicy: Cluster
+  ipFamilies:
+  - IPv4
+  ipFamilyPolicy: SingleStack
+  ports:
+  - nodePort: 32083
+    port: 80
+    protocol: TCP
+    targetPort: 80
+  selector:
+    app: openproject
+  sessionAffinity: None
+  type: NodePort

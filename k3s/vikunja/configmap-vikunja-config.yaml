@@ -1,0 +1,12 @@
+apiVersion: v1
+data:
+  config.yml: "service:\n  publicurl: https://todo.xine.io.vn\n\n\nauth:\n  local:\n\
+    \    enabled: false\n  openid:\n    enabled: true\n    providers:\n      google:\n\
+    \        name: Google\n        authurl: https://accounts.google.com\n        clientid:\
+    \ 1005809282548-val9m0lsbsncj0ienkvclq7q1bcrqgvl.apps.googleusercontent.com\n\
+    \        clientsecret: CHANGE_ME\n        scope: openid\
+    \ profile email\n        forceuserinfo: true"
+kind: ConfigMap
+metadata:
+  name: vikunja-config
+  namespace: default

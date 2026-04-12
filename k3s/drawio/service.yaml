@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: drawio
+  namespace: default
+spec:
+  clusterIP: 10.43.125.200
+  clusterIPs:
+  - 10.43.125.200
+  externalTrafficPolicy: Cluster
+  internalTrafficPolicy: Cluster
+  ipFamilies:
+  - IPv4
+  ipFamilyPolicy: SingleStack
+  ports:
+  - nodePort: 31473
+    port: 8080
+    protocol: TCP
+    targetPort: 8080
+  selector:
+    app: drawio
+  sessionAffinity: None
+  type: NodePort

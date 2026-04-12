@@ -1,0 +1,66 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    k8slens-edit-resource-version: v1
+  name: code-server
+  namespace: default
+spec:
+  progressDeadlineSeconds: 600
+  replicas: 1
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app: code-server
+  strategy:
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+    type: RollingUpdate
+  template:
+    metadata:
+      annotations:
+        kubectl.kubernetes.io/restartedAt: '2026-04-12T01:00:21Z'
+      creationTimestamp: null
+      labels:
+        app: code-server
+    spec:
+      containers:
+      - env:
+        - name: TZ
+          value: Asia/Ho_Chi_Minh
+        - name: PASSWORD
+          value: CHANGE_ME
+        image: lscr.io/linuxserver/code-server:latest
+        imagePullPolicy: Always
+        name: code-server
+        ports:
+        - containerPort: 8443
+          protocol: TCP
+        resources: {}
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+        volumeMounts:
+        - mountPath: /hassio-config
+          name: hassio-storage
+          subPath: hassio-config
+        - mountPath: /data/projects
+          name: codeserver-storage
+          subPath: projects
+        - mountPath: /config
+          name: codeserver-storage
+          subPath: code-server-config
+      dnsPolicy: ClusterFirst
+      nodeSelector:
+        kubernetes.io/hostname: lenovoserver
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext: {}
+      terminationGracePeriodSeconds: 30
+      volumes:
+      - name: hassio-storage
+        persistentVolumeClaim:
+          claimName: pvc-hassio
+      - name: codeserver-storage
+        persistentVolumeClaim:
+          claimName: pvc-codeserver

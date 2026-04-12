@@ -1,0 +1,59 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    k8slens-edit-resource-version: v1
+  name: remotedesktop
+  namespace: default
+spec:
+  progressDeadlineSeconds: 600
+  replicas: 1
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app: remotedesktop
+  strategy:
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+    type: RollingUpdate
+  template:
+    metadata:
+      annotations:
+        kubectl.kubernetes.io/restartedAt: '2026-04-02T13:33:28Z'
+      creationTimestamp: null
+      labels:
+        app: remotedesktop
+    spec:
+      containers:
+      - env:
+        - name: TZ
+          value: Asia/Ho_Chi_Minh
+        - name: POSTGRESQL_DATABASE
+          value: guacamole_db
+        - name: POSTGRESQL_USER
+          value: guacamole
+        - name: POSTGRES_PORT
+          value: '5432'
+        - name: POSTGRESQL_HOSTNAME
+          value: postgres
+        - name: POSTGRESQL_PASSWORD
+          value: CHANGE_ME
+        - name: GUACD_HOSTNAME
+          value: guacd
+        - name: GUACD_PORT
+          value: '4822'
+        image: guacamole/guacamole
+        imagePullPolicy: Always
+        name: remotedesktop
+        ports:
+        - containerPort: 8080
+          protocol: TCP
+        resources: {}
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+      dnsPolicy: ClusterFirst
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext: {}
+      terminationGracePeriodSeconds: 30
