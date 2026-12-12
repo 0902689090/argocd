@@ -11,10 +11,8 @@ spec:
     matchLabels:
       app: hassio
   strategy:
-    rollingUpdate:
-      maxSurge: 25%
-      maxUnavailable: 25%
-    type: RollingUpdate
+    type: Recreate
+    rollingUpdate: null
   template:
     metadata:
       annotations:
@@ -23,11 +21,14 @@ spec:
       labels:
         app: hassio
     spec:
+      hostNetwork: true
+      nodeSelector:
+        kubernetes.io/hostname: lenovoserver
       containers:
       - env:
         - name: TZ
           value: Asia/Ho_Chi_Minh
-        image: homeassistant/home-assistant:latest
+        image: homeassistant/home-assistant:2026.11.3
         imagePullPolicy: Always
         lifecycle:
           postStart:
@@ -59,7 +60,7 @@ spec:
                 operator: In
                 values:
                 - lenovoserver
-      dnsPolicy: ClusterFirst
+      dnsPolicy: ClusterFirstWithHostNet
       restartPolicy: Always
       schedulerName: default-scheduler
       securityContext: {}
