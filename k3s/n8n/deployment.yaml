@@ -13,10 +13,8 @@ spec:
     matchLabels:
       app: n8n
   strategy:
-    rollingUpdate:
-      maxSurge: 25%
-      maxUnavailable: 25%
-    type: RollingUpdate
+    type: Recreate
+    rollingUpdate: null
   template:
     metadata:
       annotations:
@@ -37,7 +35,22 @@ spec:
           value: https://n8n.xine.io.vn/
         - name: OLLAMA_HOST
           value: 192.168.1.14:11434
-        image: docker.n8n.io/n8nio/n8n
+        - name: DB_TYPE
+          value: postgresdb
+        - name: DB_POSTGRESDB_HOST
+          value: 192.168.1.14
+        - name: DB_POSTGRESDB_PORT
+          value: '5432'
+        - name: DB_POSTGRESDB_DATABASE
+          value: n8n
+        - name: DB_POSTGRESDB_USER
+          value: n8n_app
+        - name: DB_POSTGRESDB_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: n8n-db
+              key: password
+        image: docker.n8n.io/n8nio/n8n:3.5.6
         imagePullPolicy: Always
         name: n8n
         ports:
@@ -59,7 +72,7 @@ spec:
               - key: kubernetes.io/hostname
                 operator: In
                 values:
-                - asusserver
+                - lenovoserver
       dnsPolicy: ClusterFirst
       restartPolicy: Always
       schedulerName: default-scheduler
